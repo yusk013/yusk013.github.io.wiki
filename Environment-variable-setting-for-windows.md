@@ -6,8 +6,4 @@ Open Environment variable section. Let's set system variable.
 
 `C:\Program Files\Java\jdk1.8.0_60.`
 
-2. add 
-```
-%JAVA_HOME%/bin; 
-```
-to PATH environment variable
+2. add ```%JAVA_HOME%/bin; ```to PATH environment variable
