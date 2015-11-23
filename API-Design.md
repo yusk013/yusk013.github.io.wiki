@@ -20,7 +20,7 @@ So, table tenantuser's role column need add one license type, it is apiuser.
 use gulp and gulp-mocha, We can test the api through http server.
 The tests code will write in src/test/node/. test.js is the global file. and other files use mocha's syntax is test case file. 
 
-test code like this
+### Test code like this
 ``` javascript
 var should = require('should');
 var request = require("request")
@@ -53,3 +53,18 @@ describe('Authorize', function() {
     });
 });
 ```
+
+### The gulpfile.js need add a task like this
+
+``` javascript
+const mocha = require('gulp-mocha');
+gulp.task('test', function () {
+    return gulp.src("src/test/node/test.js", {read:false})
+            .pipe(mocha({reporter:'Spec'}));
+});
+```
+
+### The test method:
+
+1. start jetty server
+2. run ```gulp test```
