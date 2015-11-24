@@ -17,6 +17,17 @@ The method:
 
 When the client call our api(except authorize), server will modify it's validEndDate and utime. and server will check the validEndDate every time.
 
+pretreatment code in web/AppAuthService-authRequest:
+
+```java
+if(wrt == WebRequestType.WEB_REST && path.startsWith("/v1/")){
+    // TODO: api auth pretreatment
+    // 1. get user info by token
+    // 2. check valid date in session
+    // 3. modify valid date in session
+}
+```
+
 ## DataBase Design
 
 We will use user and tenantUser's table to make authorize data.
