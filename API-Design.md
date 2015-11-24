@@ -8,6 +8,15 @@ The files includes:Authorize, Chain, Attachement, and so on.
 
 With snow's REST API support, we will set annotation like @WebGet("/v1/authorize"), @WebGet("/v1/chain.list"), @WebGet("/v1/chain"), etc.
 
+## Token, Cookie and Valid Date
+
+Token is the client's unique identification, it use token to access the apis.
+The http request will not use cookie, so the valid date will controlled by server.
+
+The method:
+
+When the client call our api(except authorize), server will modify it's validEndDate and utime. and server will check the validEndDate every time.
+
 ## DataBase Design
 
 We will use user and tenantUser's table to make authorize data.
